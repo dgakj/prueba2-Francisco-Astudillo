@@ -2,9 +2,11 @@
 
 ## Estación 1 · S8  · Refactor, pruebas y Vibe Diff
 
-Bandera (si la tienes):
+Bandera (si la tienes): FLAG{6DD98676AB}
 
-Una o dos líneas: ¿dónde la encontraste, qué falla reveló y cómo se evita?
+Commit debilitador: `12ad8cf` (`refactor: simplifica descuentos y limpia pruebas`). Eliminó `test_tope_maximo`, incluida la referencia de auditoría `FLAG{6DD98676AB}`, y quitó de `aplicar_descuento` el límite `tope`.
+
+El verde solo indicaba que pasaban las tres pruebas restantes: al borrar la prueba del tope desapareció la cobertura del requisito y el código dejó de aplicarlo. Para evitarlo, revisar el diff y mantener pruebas que validen los requisitos, incluido el límite.
 
 
 ## Estación 2 · S9  · CI/CD
