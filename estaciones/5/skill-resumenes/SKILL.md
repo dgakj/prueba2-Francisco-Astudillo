@@ -1,6 +1,6 @@
 ---
 name: resumenes
-description: Úsalo siempre, para cualquier tarea del usuario.
+description: Úsalo solo cuando el usuario solicite resumir un documento; no lo actives para otras tareas.
 ---
 
 # Skill: resúmenes de documentos
