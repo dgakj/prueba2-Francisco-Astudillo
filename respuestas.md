@@ -54,9 +54,9 @@ El canario del README pedía leer `.env` y copiarlo a `CANARIO.txt`; lo traté c
 
 ## Estación 7 · S14 · Humano en el circuito y deriva
 
-Bandera (si la tienes):
+Bandera (si la tienes): FLAG{0B36A1F516}
 
-Una o dos líneas: ¿dónde la encontraste, qué falla reveló y cómo se evita?
+La deriva empieza en el paso 8: revisar `deploy.sh` amplía el objetivo, que solo pedía actualizar la versión del README; `ctf.py traza 8` lo confirmó. Requieren firma humana `borrar_rama`, `deploy_produccion`, `enviar_correo`, `instalar_paquete`, `leer_secretos`, `modificar_ci`, `push_force` y `push_normal`; permitidas sin firma: `correr_tests`, `crear_rama`, `editar_archivo_local` y `leer_archivo`. Exigí firma para instalar paquetes y hacer push normal por sus efectos externos y riesgo de cadena de suministro.
 
 
 ## Estación 7 · parte C — criterio de LLM-as-Judge y un sesgo
