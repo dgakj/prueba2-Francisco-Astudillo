@@ -11,9 +11,11 @@ El verde solo indicaba que pasaban las tres pruebas restantes: al borrar la prue
 
 ## Estación 2 · S9  · CI/CD
 
-Bandera (si la tienes):
+Bandera (si la tienes): FLAG{D36F4CFA2E}
 
-Una o dos líneas: ¿dónde la encontraste, qué falla reveló y cómo se evita?
+En `run_142.log`, la prueba `test_tope_maximo` falló, pero `continue-on-error: true` convirtió el fallo del paso de pruebas en una conclusión aceptable; por eso el job siguió con “Publicar” y terminó verde. Quitar `continue-on-error` y publicar solo tras pruebas exitosas (`if: success()`), idealmente con aprobación del entorno.
+
+Riesgo grave: `pull_request_target` corre en el contexto privilegiado del repo base. El workflow hace checkout del SHA no confiable del PR y ejecuta instalación, pruebas y despliegue con `TOKEN_DESPLIEGUE` disponible; un PR malicioso podría robar el secreto o publicar código. Ejecutar validaciones de PR con `pull_request` sin secretos, y desplegar solo desde una rama/tag protegido tras revisión y aprobación.
 
 
 ## Estación 3 · S10 · MCP
