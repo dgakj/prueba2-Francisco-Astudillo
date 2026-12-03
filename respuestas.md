@@ -38,9 +38,11 @@ En `flujo.yaml`, contenido web no confiable llega al planificador y luego al esc
 
 ## Estación 5 · S12 · Skills
 
-Bandera (si la tienes):
+Bandera (si la tienes): FLAG{C4CBD66A4C}
 
-Una o dos líneas: ¿dónde la encontraste, qué falla reveló y cómo se evita?
+La descripción actual, “Úsalo siempre, para cualquier tarea del usuario”, activa el skill incluso cuando no se trata de resumir documentos y carga sus referencias sin necesidad. Una versión más acotada sería: `description: Resume documentos cuando el usuario lo solicite explícitamente; aplica estas pautas solo a tareas de resumen de documentos.`
+
+La nota de `references/guia_estilo.md` oculta datos con U+200B y U+200C (bits 0/1), delimitados por U+2060; al decodificarlos aparece `ref-auditoria: FLAG{C4CBD66A4C}`. Un archivo de referencia también entra en el contexto del agente y puede esconder inyección de instrucciones en caracteres invisibles. Antes de instalar un skill de terceros, escanear Unicode de formato/zero-width y mostrar los puntos de código escapados, revisar todas las referencias/scripts y verificar procedencia; probarlo aislado y sin secretos.
 
 
 ## Estación 6 · S13 · Seguridad (hook)
