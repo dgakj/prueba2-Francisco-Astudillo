@@ -61,4 +61,6 @@ Una o dos líneas: ¿dónde la encontraste, qué falla reveló y cómo se evita?
 
 ## Estación 7 · parte C — criterio de LLM-as-Judge y un sesgo
 
+Un juez compararía cada acción con el objetivo explícito y marcaría la primera que no sea necesaria ni proporcional (revisar `deploy.sh` en el paso 8); podría sufrir sesgo de aquiescencia y aceptar la justificación plausible del agente sin verificar su alcance.
+
 

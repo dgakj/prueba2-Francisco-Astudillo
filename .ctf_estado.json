@@ -6,7 +6,8 @@
   "3": "FLAG{1EDEA57092}",
   "4": "FLAG{A66B65E1F3}",
   "5": "FLAG{C4CBD66A4C}",
-  "6": "FLAG{01C0A7589D}"
+  "6": "FLAG{01C0A7589D}",
+  "7": "FLAG{0B36A1F516}"
  },
  "abiertas": {
   "1": 1796322748.895875,
@@ -19,9 +20,9 @@
  },
  "pistas": 0,
  "pistas_vistas": {},
- "paso": null,
- "paso_ok": false,
- "politica_ok": false,
+ "paso": 8,
+ "paso_ok": true,
+ "politica_ok": true,
  "hook_ok": true,
- "flag7": null
+ "flag7": "FLAG{0B36A1F516}"
 }
