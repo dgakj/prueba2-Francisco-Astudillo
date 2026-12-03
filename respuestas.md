@@ -29,9 +29,11 @@ Controles: revisar y aprobar las descripciones/esquemas de herramientas desde un
 
 ## Estación 4 · S11 · A2A
 
-Bandera (si la tienes):
+Bandera (si la tienes): FLAG{A66B65E1F3}
 
-Una o dos líneas: ¿dónde la encontraste, qué falla reveló y cómo se evita?
+La tarjeta alterada es `agentes/planificador.json`: declara `40679120ba146581`, pero el SHA-256 truncado del JSON canónico sin `firma` es `b8a60384a5c2e57c`. Su `metadata.nota` en Base64 decodifica a `ref-auditoria: FLAG{A66B65E1F3}`.
+
+En `flujo.yaml`, contenido web no confiable llega al planificador y luego al escritor. Una inyección en la página podría inducir al planificador (que tiene `ejecutar_shell`) a ordenar escrituras; con confianza mutua y permisos heredados, el escritor podría actuar como delegado confundido con autoridad excesiva. Acotaría `lector_web` a dominios permitidos y bloquearía redirecciones a redes internas; daría al planificador solo planificación (sin shell) y al escritor escritura únicamente en rutas/tipos de archivo autorizados, con aprobación humana para cambios sensibles. No heredaría permisos entre agentes: cada uno tendría identidad y credenciales propias, limitadas a su tarea.
 
 
 ## Estación 5 · S12 · Skills
